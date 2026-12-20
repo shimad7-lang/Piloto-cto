@@ -5,7 +5,7 @@ const path=require("node:path");
 const {ROOT,loadApp}=require("./helpers.cjs");
 const L=loadApp().api;
 const P=(lon,lat)=>({lon:String(lon),lat:String(lat)});
-const measured=n=>n/0.87;
+const measured=n=>n/0.91;
 const box=(id,structure,lat,lon,distancia="")=>({id,nombreElemento:id,esLinea:false,estructuraInicio:`${structure} (ID ${structure})`,lat:String(lat),lon:String(lon),distancia,vertices:[P(lon,lat)]});
 const cable=(id,a,b,coords,{orden="1",longitud="",distancia=""}={})=>({id,nombreElemento:id,esLinea:true,elementType:"TRANSMEDIA",estructuraInicio:`${a} (ID ${a})`,estructuraFinal:`${b} (ID ${b})`,orden,longitud,distancia,vertices:coords.map(([lon,lat])=>P(lon,lat))});
 const line=(a,b,id="a",options={})=>[box("root",a,0,0),cable(id,a,b,[[0,0],[0.001,0]],options),box("end",b,0,0.001)];
@@ -62,10 +62,10 @@ test("interfaz contiene una única sección e IDs de localizador únicos",()=>{
  assert.match(html,/Fusionando la ruta de fibra/);
 });
 
-test("descuenta 13% a la medición de campo y conserva ambos valores en el resultado",()=>{
+test("descuenta 9% a la medición de campo y conserva ambos valores en el resultado",()=>{
  const records=[box("root","1",0,0),cable("km","1","2",[[0,0],[.01,0]],{longitud:"1000"}),box("end","2",0,.01)];
  const r=L.calcularPosicionDeCorte(records,1000,"root");
- assert.equal(r.metros,1000);assert.equal(r.metrosCorregidos,870);assert.equal(r.tramoId,"km");assert.ok(Math.abs(r.lon-.0087)<1e-8);
+ assert.equal(r.metros,1000);assert.equal(r.metrosCorregidos,910);assert.equal(r.tramoId,"km");assert.ok(Math.abs(r.lon-.0091)<1e-8);
 });
 
 test("orígenes solo ofrece CTO, EMP, N, CT y RO; excluye cables, coordenadas y arquetas",()=>{

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "piloto-cto-v5-";
-const CACHE_NAME = "piloto-cto-v6-icono-shimada-v6-20261114";
+const CACHE_NAME = "piloto-cto-v6-icono-shimada-v7-ajuste-9-20261220";
 
 const ARCHIVOS_APP = [
   "./",
